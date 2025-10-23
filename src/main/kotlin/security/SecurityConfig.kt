@@ -33,7 +33,6 @@ class SecurityConfig {
     @Throws(Exception::class)
     fun securityFilterChain(http: HttpSecurity): SecurityFilterChain? {
         return http
-            .csrf { it.disable() }
             .authorizeHttpRequests {auth ->
                 auth
                     .requestMatchers("/admin/**").hasRole("ADMIN")
